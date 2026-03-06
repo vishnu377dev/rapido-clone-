@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Process - BikeGo</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* CSS Variables - Same as other pages */
+        :root {
+            --primary-color: #fcc419;
+            --secondary-color: #212529;
+            --text-color: #495057;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            --border-radius: 12px;
+        }
+
+        /* Basic Reset and Setup */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+        body { background-color: var(--white); color: var(--text-color); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.8rem; font-weight: 700; color: var(--secondary-color); position: relative; display: inline-block; padding-bottom: 10px; }
+        .section-title h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background-color: var(--primary-color); border-radius: 2px; }
+        .section-title p { max-width: 600px; margin: 10px auto 0; font-size: 1.1rem; }
+
+        /* Header / Navbar - Same as other pages */
+        .header { position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 0; z-index: 1000; background: var(--white); box-shadow: var(--shadow); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .logo { font-size: 2rem; font-weight: 700; color: var(--secondary-color); text-decoration: none; }
+        .logo span { color: var(--primary-color); }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--secondary-color); font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .btn-primary { text-decoration: none; padding: 12px 30px; background-color: var(--primary-color); color: var(--secondary-color); border-radius: 50px; font-weight: 600; transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(252, 196, 25, 0.4); }
+        #menu-toggle { display: none; }
+        .menu-icon { display: none; font-size: 1.8rem; color: var(--secondary-color); cursor: pointer; }
+
+        /* Process Hero Section */
+        #process-hero {
+            padding-top: 150px;
+            padding-bottom: 100px;
+            background: var(--bg-light);
+            text-align: center;
+        }
+        #process-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        #process-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 1rem auto 0;
+            color: var(--text-color);
+        }
+
+        /* Rider's Journey Section */
+        .step-row {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 80px;
+        }
+        .step-row:last-child { margin-bottom: 0; }
+        .step-content, .step-image { flex: 1; }
+        .step-row.reverse { flex-direction: row-reverse; }
+        .step-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .step-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #e9ecef;
+            line-height: 1;
+        }
+        .step-content h3 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-top: -1rem;
+            margin-bottom: 1rem;
+        }
+        .step-content p {
+            line-height: 1.8;
+        }
+
+        /* Captain's Process Section */
+        #captain-process { background-color: var(--bg-light); }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .process-card {
+            background-color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        .process-card:hover { transform: translateY(-10px); }
+        .process-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .process-card h4 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Video Guide Section */
+        #video-guide { text-align: center; }
+        .video-placeholder {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .video-placeholder img { width: 100%; display: block; }
+        .video-placeholder::after {
+            content: '\f144'; /* Play Icon */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 6rem;
+            color: var(--white);
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+        .video-placeholder:hover::after {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        /* FAQ Section */
+        #faq { background-color: var(--bg-light); }
+        .faq-container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .faq-item summary {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            position: relative;
+            outline: none;
+            color: var(--secondary-color);
+        }
+        .faq-item summary::after {
+            content: '\f078';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .faq-item[open] summary::after {
+            transform: rotate(180deg);
+        }
+        .faq-item p {
+            padding: 0 1.5rem 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* Footer - Same as other pages */
+        footer { background: var(--secondary-color); color: #adb5bd; padding: 80px 0 20px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 40px; max-width: 1200px; margin: 0 auto 40px; padding: 0 20px;}
+        .footer-col h4 { color: var(--white); font-size: 1.2rem; margin-bottom: 1.5rem; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; left: 0; bottom: -5px; width: 40px; height: 2px; background: var(--primary-color); }
+        .footer-col a { color: #adb5bd; text-decoration: none; display: block; margin-bottom: 0.8rem; transition: all 0.3s ease; }
+        .footer-col a:hover { color: var(--primary-color); padding-left: 5px; }
+        .social-links a { display: inline-block; height: 40px; width: 40px; background: rgba(255, 255, 255, 0.1); color: var(--white); text-align: center; line-height: 40px; border-radius: 50%; margin-right: 10px; transition: all 0.3s ease; }
+        .social-links a:hover { background: var(--primary-color); color: var(--secondary-color); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #343a40; max-width: 1200px; margin: 20px auto 0; }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); flex-direction: column; text-align: center; gap: 0; max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+            .nav-links a { color: var(--secondary-color); padding: 1.2rem; display: block; border-bottom: 1px solid #eee; }
+            .menu-icon { display: block; }
+            #menu-toggle:checked ~ .nav-links { max-height: 300px; }
+            .step-row, .step-row.reverse { flex-direction: column; gap: 2rem; }
+        }
+        @media (max-width: 768px) {
+            #process-hero h1 { font-size: 2.5rem; }
+            .section-title h2 { font-size: 2.2rem; }
+            .step-number { font-size: 3rem; }
+            .step-content h3 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="navbar">
+            <a href="index.html" class="logo">Bike<span>Go</span></a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="process.html" class="active">Process</a>
+                <a href="index.html#safety">Safety</a>
+                <a href="index.html#testimonials">Reviews</a>
+            </nav>
+            <a href="#" class="btn-primary">Download App</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Process Hero Section -->
+        <section id="process-hero">
+            <div class="container">
+                <h1>How It All Works</h1>
+                <p>From the moment you open the app to the end of your ride, we've designed a simple, safe, and seamless process for both our riders and captains.</p>
+            </div>
+        </section>
+
+        <!-- The Rider's Journey -->
+        <section id="rider-journey">
+            <div class="container">
+                <div class="section-title">
+                    <h2>The Rider's Journey</h2>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-content">
+                        <div class="step-number">01</div>
+                        <h3>Download & Sign Up</h3>
+                        <p>Get started by downloading the BikeGo app from the App Store or Google Play. A quick OTP verification is all you need to create your account and get going.</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?q=80&w=1964&auto=format&fit=crop" alt="Download the App">
+                    </div>
+                </div>
+
+                <div class="step-row reverse">
+                    <div class="step-content">
+                        <div class="step-number">02</div>
+                        <h3>Book Your Ride</h3>
+                        <p>Enter your destination to see ride options and a fare estimate. Choose your preferred ride (Bike, Auto, etc.) and tap 'Confirm Booking' to find a captain near you.</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1579637386475-515a6b7e192a?q=80&w=1887&auto=format&fit=crop" alt="Book a Ride">
+                    </div>
+                </div>
+
+                <div class="step-row">
+                    <div class="step-content">
+                        <div class="step-number">03</div>
+                        <h3>Track & Ride</h3>
+                        <p>Once a captain is assigned, you'll get their details and can track their arrival in real-time. We'll provide a secure PIN to ensure you board the right ride. Hop on and enjoy!</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1526656001433-8208a0d7a04a?q=80&w=1887&auto=format&fit=crop" alt="Track your ride">
+                    </div>
+                </div>
+                 <div class="step-row reverse">
+                    <div class="step-content">
+                        <div class="step-number">04</div>
+                        <h3>Pay & Rate</h3>
+                        <p>At the end of your trip, pay seamlessly through cash or a variety of digital payment options. Don't forget to rate your captain to help us maintain high quality standards.</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1887&auto=format&fit=crop" alt="Payment and Rating">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Captain's Process -->
+        <section id="captain-process">
+            <div class="container">
+                <div class="section-title">
+                    <h2>The Captain's Process</h2>
+                    <p>We ensure our captains are verified and well-equipped to provide you a safe ride.</p>
+                </div>
+                <div class="process-grid">
+                    <div class="process-card">
+                        <i class="fas fa-user-check"></i>
+                        <h4>Verification</h4>
+                        <p>Captains undergo a multi-step verification process, including background checks and document submission.</p>
+                    </div>
+                     <div class="process-card">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h4>Training</h4>
+                        <p>Mandatory training on safety protocols, app usage, and customer service is provided to all captains.</p>
+                    </div>
+                     <div class="process-card">
+                        <i class="fas fa-bell"></i>
+                        <h4>Accepting Rides</h4>
+                        <p>Captains go online to receive ride requests from nearby riders, with clear pickup and drop details.</p>
+                    </div>
+                     <div class="process-card">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h4>Earnings & Support</h4>
+                        <p>They enjoy flexible earnings and have access to 24/7 support for any on-trip issues or queries.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Guide Section -->
+        <section id="video-guide">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Watch a Quick Tutorial</h2>
+                </div>
+                <div class="video-placeholder">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=2070&auto=format&fit=crop" alt="Video tutorial placeholder">
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Still Have Questions?</h2>
+                    <p>Here are some of the most common questions about our process.</p>
+                </div>
+                <div class="faq-container">
+                    <details class="faq-item">
+                        <summary>Can I book a ride for someone else?</summary>
+                        <p>Yes, you can! Simply enter their pickup and drop location. Once a captain is assigned, you can share the trip details, including the captain's contact and vehicle number, with them.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What if I cancel a ride?</summary>
+                        <p>You can cancel a ride at any time. However, a small cancellation fee may be applied if you cancel after a captain has already been assigned and is on their way to your location.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How is the fare calculated?</summary>
+                        <p>The fare is calculated based on a base amount, the distance of the ride, and the time taken. An estimated fare is shown to you before you confirm the booking. Any tolls or surcharges are added to the final bill.</p>
+                    </details>
+                     <details class="faq-item">
+                        <summary>What safety features are available during the ride?</summary>
+                        <p>Your safety is our priority. During your ride, you can use the in-app SOS button, share your live location with family or friends, and rest assured that every trip is insured.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 class="logo">Bike<span>Go</span></h4>
+                <p>Your premium ride partner for fast, safe, and affordable commutes.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Driver Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="#">Help & Support</a>
+                <a href="#">Partner with us</a>
+                <a href="#">Ride with us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 BikeGo. All Rights Reserved. A premium clone project.</p>
+        </div>
+    </footer>
+</body>
+</html>

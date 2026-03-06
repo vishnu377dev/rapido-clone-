@@ -1,0 +1,1 @@
+// JavaScript code for slider, form validation, etc.

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Ride - BikeGo</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* CSS Variables - Same as other pages */
+        :root {
+            --primary-color: #fcc419;
+            --secondary-color: #212529;
+            --text-color: #495057;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            --border-radius: 12px;
+        }
+
+        /* Basic Reset and Setup */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); color: var(--text-color); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header - Same as other pages */
+        .header { position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 0; z-index: 1000; background: var(--white); box-shadow: var(--shadow); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .logo { font-size: 2rem; font-weight: 700; color: var(--secondary-color); text-decoration: none; }
+        .logo span { color: var(--primary-color); }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--secondary-color); font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        #menu-toggle { display: none; }
+        .menu-icon { display: none; }
+
+        /* Booking Page Styles */
+        .booking-section {
+            padding: 120px 0 50px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .booking-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        .booking-step { display: none; }
+        .booking-step.active { display: block; }
+        
+        .booking-container h2 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-color);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 2.5rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:disabled {
+            background: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        /* Step 2: Ride Options */
+        .ride-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .ride-option.selected {
+            border-color: var(--primary-color);
+            background: #fffbe6;
+        }
+        .ride-option i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-right: 1.5rem;
+        }
+        .ride-info h4 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+        .ride-info p { font-size: 0.9rem; }
+        .ride-price {
+            margin-left: auto;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /* Step 3: Confirmation */
+        .summary-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .summary-item { display: flex; align-items: flex-start; margin-bottom: 1rem; }
+        .summary-item i { color: var(--primary-color); margin-right: 1rem; width: 20px; }
+        .payment-options h3 { font-size: 1.2rem; margin-bottom: 1rem; }
+        .payment-method { display: flex; gap: 1rem; }
+        .payment-method label {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .payment-method input[type="radio"] { display: none; }
+        .payment-method input[type="radio"]:checked + label {
+            border-color: var(--primary-color);
+            background: #fffbe6;
+        }
+
+        /* Step 4: Searching Animation */
+        .searching-container { text-align: center; padding: 3rem 0; }
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--bg-light);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Step 5: Captain Found */
+        .captain-details { text-align: center; }
+        .captain-details img.map { width: 100%; border-radius: 8px; margin-bottom: 1.5rem; }
+        .captain-card { display: flex; align-items: center; text-align: left; gap: 1rem; margin-bottom: 1.5rem; }
+        .captain-card img.profile { width: 70px; height: 70px; border-radius: 50%; }
+        .captain-info h4 { font-size: 1.2rem; }
+        .captain-info .rating { color: var(--primary-color); }
+        .otp-box {
+            background: #fffbe6;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.2rem;
+        }
+        .otp-box span { font-size: 1.8rem; font-weight: 700; color: var(--secondary-color); letter-spacing: 4px; }
+        .cancel-btn { background: #dc3545; color: var(--white); margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="navbar">
+            <a href="index.html" class="logo">Bike<span>Go</span></a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="process.html">Process</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="booking-section">
+            <div class="booking-container">
+                <!-- Step 1: Enter Locations -->
+                <div id="step-1" class="booking-step active">
+                    <h2>Where to?</h2>
+                    <form id="location-form">
+                        <div class="form-group">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="pickup-location" placeholder="Enter Pickup Location" required>
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-location-arrow"></i>
+                            <input type="text" id="drop-location" placeholder="Enter Drop Location" required>
+                        </div>
+                        <button type="submit" class="btn">Find Rides</button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Choose Ride -->
+                <div id="step-2" class="booking-step">
+                    <h2>Choose Your Ride</h2>
+                    <div id="ride-options">
+                        <div class="ride-option" data-ride="Bike">
+                            <i class="fas fa-motorcycle"></i>
+                            <div class="ride-info">
+                                <h4>Bike</h4>
+                                <p>Quickest way to travel solo.</p>
+                            </div>
+                            <span class="ride-price">₹48</span>
+                        </div>
+                        <div class="ride-option" data-ride="Auto">
+                            <i class="fas fa-taxi"></i>
+                            <div class="ride-info">
+                                <h4>Auto</h4>
+                                <p>Affordable rides for groups.</p>
+                            </div>
+                            <span class="ride-price">₹85</span>
+                        </div>
+                    </div>
+                    <button id="proceed-btn" class="btn" style="margin-top: 1.5rem;" disabled>Proceed to Book</button>
+                </div>
+
+                <!-- Step 3: Confirm & Pay -->
+                <div id="step-3" class="booking-step">
+                    <h2>Confirm Your Booking</h2>
+                    <div class="summary-card">
+                        <div class="summary-item">
+                            <i class="fas fa-biking"></i>
+                            <div id="summary-ride"></div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div id="summary-pickup"></div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-location-arrow"></i>
+                            <div id="summary-drop"></div>
+                        </div>
+                    </div>
+                    <div class="payment-options">
+                        <h3>Choose Payment Method</h3>
+                        <div class="payment-method">
+                            <input type="radio" name="payment" id="cash" value="Cash" checked>
+                            <label for="cash"><i class="fas fa-money-bill-wave"></i> Cash</label>
+                            
+                            <input type="radio" name="payment" id="upi" value="UPI">
+                            <label for="upi"><i class="fab fa-google-pay"></i> UPI</label>
+                        </div>
+                    </div>
+                     <button id="confirm-booking-btn" class="btn" style="margin-top: 1.5rem;">Confirm & Book Now</button>
+                </div>
+                
+                <!-- Step 4: Searching... -->
+                <div id="step-4" class="booking-step">
+                    <div class="searching-container">
+                        <div class="loader"></div>
+                        <h2>Finding Your Captain...</h2>
+                        <p>Please wait while we connect you with a nearby captain.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5: Captain Found -->
+                <div id="step-5" class="booking-step">
+                    <h2>Captain on the way!</h2>
+                    <div class="captain-details">
+                        <img src="https://miro.medium.com/v2/resize:fit:1400/1*q3v_27oR9a4b3cpx_m1rOQ.png" alt="Map View" class="map">
+                        <div class="captain-card">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1887&auto=format&fit=crop" alt="Captain" class="profile">
+                            <div class="captain-info">
+                                <h4>Ravi Kumar</h4>
+                                <p>TVS Apache - KA 01 AB 1234</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i> 4.8
+                                </div>
+                            </div>
+                        </div>
+                        <div class="otp-box">
+                            Your OTP is: <span>1234</span>
+                        </div>
+                        <button class="btn cancel-btn" onclick="window.location.href='index.html'">Cancel Ride</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const steps = document.querySelectorAll('.booking-step');
+            const locationForm = document.getElementById('location-form');
+            const rideOptions = document.querySelectorAll('.ride-option');
+            const proceedBtn = document.getElementById('proceed-btn');
+            const confirmBookingBtn = document.getElementById('confirm-booking-btn');
+
+            let currentStep = 1;
+            let bookingDetails = {};
+
+            function showStep(stepNumber) {
+                steps.forEach(step => step.classList.remove('active'));
+                document.getElementById(`step-${stepNumber}`).classList.add('active');
+                currentStep = stepNumber;
+            }
+
+            // Step 1 -> Step 2
+            locationForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                bookingDetails.pickup = document.getElementById('pickup-location').value;
+                bookingDetails.drop = document.getElementById('drop-location').value;
+                showStep(2);
+            });
+
+            // Step 2: Select a ride
+            rideOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    rideOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    bookingDetails.rideType = this.dataset.ride;
+                    bookingDetails.price = this.querySelector('.ride-price').textContent;
+                    proceedBtn.disabled = false;
+                });
+            });
+
+            // Step 2 -> Step 3
+            proceedBtn.addEventListener('click', function () {
+                document.getElementById('summary-ride').innerHTML = `<strong>${bookingDetails.rideType}</strong> - ${bookingDetails.price}`;
+                document.getElementById('summary-pickup').textContent = bookingDetails.pickup;
+                document.getElementById('summary-drop').textContent = bookingDetails.drop;
+                showStep(3);
+            });
+            
+            // Step 3 -> Step 4 (Searching)
+            confirmBookingBtn.addEventListener('click', function() {
+                bookingDetails.payment = document.querySelector('input[name="payment"]:checked').value;
+                showStep(4);
+                
+                // Simulate searching for a captain
+                setTimeout(() => {
+                    showStep(5);
+                }, 4000); // Wait for 4 seconds
+            });
+        });
+    </script>
+</body>
+</html>

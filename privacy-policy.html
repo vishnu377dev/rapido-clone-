@@ -1,0 +1,261 @@
+<!-- Privacy Policy Page -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - BikeGo</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* CSS Variables - Same as other pages */
+        :root {
+            --primary-color: #fcc419;
+            --secondary-color: #212529;
+            --text-color: #495057;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            --border-radius: 12px;
+        }
+
+        /* Basic Reset and Setup */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+        body { background-color: var(--white); color: var(--text-color); line-height: 1.8; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; }
+
+        /* Header / Navbar - Same as other pages */
+        .header { position: fixed; top: 0; left: 0; width: 100%; padding: 1rem 0; z-index: 1000; background: var(--white); box-shadow: var(--shadow); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .logo { font-size: 2rem; font-weight: 700; color: var(--secondary-color); text-decoration: none; }
+        .logo span { color: var(--primary-color); }
+        .nav-links { display: flex; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--secondary-color); font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+        .btn-primary { text-decoration: none; padding: 12px 30px; background-color: var(--primary-color); color: var(--secondary-color); border-radius: 50px; font-weight: 600; transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(252, 196, 25, 0.4); }
+        #menu-toggle { display: none; }
+        .menu-icon { display: none; font-size: 1.8rem; color: var(--secondary-color); cursor: pointer; }
+
+        /* Policy Page Specific Styles */
+        #policy-hero {
+            padding-top: 150px;
+            padding-bottom: 50px;
+            background-color: var(--bg-light);
+        }
+        .policy-header {
+            text-align: center;
+        }
+        .policy-header h1 {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        .policy-header p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+        
+        #policy-content {
+            padding-top: 60px;
+        }
+        .policy-text {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .policy-text h2 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+        .policy-text h3 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        .policy-text p {
+            margin-bottom: 1rem;
+        }
+        .policy-text ul {
+            padding-left: 20px;
+            margin-bottom: 1rem;
+        }
+        .policy-text li {
+            margin-bottom: 0.5rem;
+        }
+        .policy-text a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .policy-text a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer - Same as other pages */
+        footer { background: var(--secondary-color); color: #adb5bd; padding: 80px 0 20px; }
+        .footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 40px; max-width: 1200px; margin: 0 auto 40px; padding: 0 20px;}
+        .footer-col h4 { color: var(--white); font-size: 1.2rem; margin-bottom: 1.5rem; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; left: 0; bottom: -5px; width: 40px; height: 2px; background: var(--primary-color); }
+        .footer-col a { color: #adb5bd; text-decoration: none; display: block; margin-bottom: 0.8rem; transition: all 0.3s ease; }
+        .footer-col a:hover { color: var(--primary-color); padding-left: 5px; }
+        .social-links a { display: inline-block; height: 40px; width: 40px; background: rgba(255, 255, 255, 0.1); color: var(--white); text-align: center; line-height: 40px; border-radius: 50%; margin-right: 10px; transition: all 0.3s ease; }
+        .social-links a:hover { background: var(--primary-color); color: var(--secondary-color); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #343a40; max-width: 1200px; margin: 20px auto 0; }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); flex-direction: column; text-align: center; gap: 0; max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+            .nav-links a { color: var(--secondary-color); padding: 1.2rem; display: block; border-bottom: 1px solid #eee; }
+            .menu-icon { display: block; }
+            #menu-toggle:checked ~ .nav-links { max-height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="navbar">
+            <a href="index.html" class="logo">Bike<span>Go</span></a>
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="process.html">Process</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <a href="#" class="btn-primary">Download App</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Policy Hero Section -->
+        <section id="policy-hero">
+            <div class="container policy-header">
+                <h1>Privacy Policy</h1>
+                <p>Last Updated: October 26, 2024</p>
+            </div>
+        </section>
+
+        <!-- Policy Content Section -->
+        <section id="policy-content">
+            <div class="container">
+                <div class="policy-text">
+                    <p>Welcome to BikeGo. We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application (the "App") and our services (collectively, the "Services"). Please read this policy carefully.</p>
+
+                    <h2>1. Information We Collect</h2>
+                    <p>We may collect information about you in a variety of ways. The information we may collect via the App includes:</p>
+                    
+                    <h3>A. Personal Data You Provide to Us</h3>
+                    <p>We collect information you provide directly to us, such as when you create or modify your account, request on-demand services, contact customer support, or otherwise communicate with us. This information may include:</p>
+                    <ul>
+                        <li><strong>Contact Information:</strong> Name, email address, phone number, postal address.</li>
+                        <li><strong>Profile Information:</strong> Profile picture, saved addresses (e.g., "Home," "Work").</li>
+                        <li><strong>Payment Information:</strong> Payment method details, transaction history.</li>
+                    </ul>
+
+                    <h3>B. Information We Collect Through Your Use of Our Services</h3>
+                    <p>When you use our Services, we collect information about you in the following general categories:</p>
+                    <ul>
+                        <li><strong>Location Information:</strong> We collect precise location data about the trip from the App when it is used by Riders and Captains. If you permit the App to access location services through the permission system used by your mobile operating system, we may also collect the precise location of your device when the app is running in the foreground or background.</li>
+                        <li><strong>Transaction Information:</strong> We collect transaction details related to your use of our Services, including the type of service requested, date and time the service was provided, amount charged, distance traveled, and other related transaction details.</li>
+                        <li><strong>Device Information:</strong> We may collect information about your mobile device, including, for example, the hardware model, operating system and version, software and file names, preferred language, unique device identifier, advertising identifiers, serial number, and mobile network information.</li>
+                        <li><strong>Usage and Preference Information:</strong> We collect information about how you and site visitors interact with our Services, preferences expressed, and settings chosen.</li>
+                    </ul>
+
+                    <h2>2. How We Use Your Information</h2>
+                    <p>We use the information we collect to:</p>
+                    <ul>
+                        <li>Provide, maintain, and improve our Services, including, for example, to facilitate payments, send receipts, provide products and services you request, and develop new features.</li>
+                        <li>Perform internal operations, including, for example, to prevent fraud and abuse of our Services; to troubleshoot software bugs and operational problems; to conduct data analysis, testing, and research; and to monitor and analyze usage and activity trends.</li>
+                        <li>Send you communications we think will be of interest to you, including information about products, services, promotions, news, and events of BikeGo.</li>
+                        <li>Personalize and improve the Services, including to provide or recommend features, content, social connections, referrals, and advertisements.</li>
+                    </ul>
+                    
+                    <h2>3. Sharing of Information</h2>
+                    <p>We may share the information we collect about you as described in this Policy or as described at the time of collection or sharing, including as follows:</p>
+                    <ul>
+                        <li><strong>With Captains:</strong> We share your pickup location, name, and destination with Captains to facilitate the ride.</li>
+                        <li><strong>With Third Parties:</strong> To provide you with the services, we may share your information with our vendors, consultants, marketing partners, and other service providers, such as payment processors and Google Maps for navigation.</li>
+                        <li><strong>For Legal Reasons:</strong> We may share your information if we believe it is required by applicable law, regulation, legal process or governmental request.</li>
+                    </ul>
+
+                    <h2>4. Your Rights and Choices</h2>
+                    <p>You have certain rights regarding your personal information, subject to local law. These include the rights to:</p>
+                    <ul>
+                        <li>Access your personal information.</li>
+                        <li>Correct the information we hold about you.</li>
+                        <li>Erase your personal information.</li>
+                        <li>Object to the processing of your personal information.</li>
+                        <li>Opt-out of marketing communications.</li>
+                    </ul>
+                    <p>You may opt-out of receiving promotional emails from us by following the instructions in those emails. If you opt-out, we may still send you non-promotional communications, such as those about your account or our ongoing business relations.</p>
+                    
+                    <h2>5. Data Security</h2>
+                    <p>We use reasonable administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable, and no method of data transmission can be guaranteed against any interception or other type of misuse.</p>
+
+                    <h2>6. Changes to This Privacy Policy</h2>
+                    <p>We may update this Privacy Policy from time to time. If we make significant changes, we will notify you of the changes through the App or through others means, such as email. To the extent permitted under applicable law, by using our services after such notice, you consent to our updates to this policy.</p>
+                    
+                    <h2>7. Contact Us</h2>
+                    <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:privacy@bike-go.com">privacy@bike-go.com</a>, or by visiting our <a href="contact.html">Contact Us</a> page.</p>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 class="logo">Bike<span>Go</span></h4>
+                <p>Your premium ride partner for fast, safe, and affordable commutes.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Terms & Conditions</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="#">Driver Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="contact.html">Help & Support</a>
+                <a href="#">Partner with us</a>
+                <a href="#">Ride with us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 BikeGo. All Rights Reserved. A premium clone project.</p>
+        </div>
+    </footer>
+</body>
+</html>

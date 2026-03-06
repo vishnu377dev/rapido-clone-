@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captain Profile - Rina Das - BikeGo</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* CSS Variables - Same as other pages */
+        :root {
+            --primary-color: #fcc419;
+            --secondary-color: #212529;
+            --text-color: #495057;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            --border-radius: 12px;
+        }
+
+        /* Basic Reset and Setup */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-color); }
+        
+        /* Main container to simulate a mobile app screen */
+        .profile-container {
+            max-width: 450px;
+            margin: 2rem auto;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+        .profile-header h1 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        .profile-header p {
+            color: #ccc;
+            margin-top: 5px;
+        }
+        .captain-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1.5rem;
+            border-top: 1px solid #495057;
+            padding-top: 1.5rem;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        .stat-item span {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .stat-item .fa-star {
+            color: var(--primary-color);
+        }
+        
+        /* Profile Body Content */
+        .profile-body {
+            padding: 2rem;
+        }
+        .content-section {
+            margin-bottom: 2rem;
+        }
+        .content-section h2 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 1rem;
+        }
+
+        /* Vehicle Details */
+        .vehicle-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+        }
+        .vehicle-card img {
+            width: 120px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .vehicle-info h4 {
+            font-size: 1.1rem;
+        }
+        .vehicle-info .plate-number {
+            font-weight: 600;
+            background: #eee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Rider Reviews */
+        .review-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .review-item:last-child {
+            margin-bottom: 0;
+        }
+        .review-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .review-content h4 {
+            font-size: 1rem;
+            margin: 0;
+        }
+        .review-content .stars {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+        .review-content p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        /* Footer / Action Button */
+        .profile-footer {
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-top: 1px solid #eee;
+        }
+        .btn-book {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-book:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(252, 196, 25, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <header class="profile-header">
+            <a href="find-rides.html" class="back-button"><i class="fas fa-arrow-left"></i></a>
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1887&auto=format&fit=crop" alt="Captain Rina Das" class="profile-pic">
+            <h1>Rina Das</h1>
+            <p>Joined in 2021</p>
+            <div class="captain-stats">
+                <div class="stat-item">
+                    <h3>4.9 <i class="fas fa-star"></i></h3>
+                    <span>Rating</span>
+                </div>
+                <div class="stat-item">
+                    <h3>2500+</h3>
+                    <span>Rides</span>
+                </div>
+                 <div class="stat-item">
+                    <h3>98%</h3>
+                    <span>Completion</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Body -->
+        <main class="profile-body">
+            <div class="content-section">
+                <h2>About Rina</h2>
+                <p>A professional and friendly captain with over 3 years of experience. Known for safe driving and knowing the quickest routes in the city. Loves to listen to classic rock during rides.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Vehicle Details</h2>
+                <div class="vehicle-card">
+                    <img src="https://bd.gaadicdn.com/processedimages/bajaj/bajaj-pulsar-150/source/bajaj-pulsar-1506283791321d5a.jpg" alt="Bajaj Pulsar">
+                    <div class="vehicle-info">
+                        <h4>Bajaj Pulsar 150</h4>
+                        <p>Color: Black</p>
+                        <span class="plate-number">MH 12 XY 5678</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Rider Reviews (3)</h2>
+                <div class="review-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1887&auto=format&fit=crop" alt="Rider">
+                    <div class="review-content">
+                        <h4>Rohan K.</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"Rina is an excellent captain! Very polite and the ride was super smooth. Reached my destination on time."</p>
+                    </div>
+                </div>
+                 <div class="review-item">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=1887&auto=format&fit=crop" alt="Rider">
+                    <div class="review-content">
+                        <h4>Ankit V.</h4>
+                        <div class="stars">
+                           <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"Great ride. The bike was clean and she provided a helmet. Will definitely ride with her again."</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Profile Footer -->
+        <footer class="profile-footer">
+            <a href="booking.html" class="btn-book">Book This Captain Now</a>
+        </footer>
+    </div>
+
+</body>
+</html>
